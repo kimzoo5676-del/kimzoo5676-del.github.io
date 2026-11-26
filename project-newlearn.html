@@ -76,11 +76,11 @@
       <div class="detail-meta">
         <div class="item">
           <div class="label">기간</div>
-          <div class="value">2026.10 — 진행 중 (최종 발표 11.18)</div>
+          <div class="value">2026.10 — 2026.11 (최종 발표 11.18)</div>
         </div>
         <div class="item">
           <div class="label">역할</div>
-          <div class="value">인프라 전담 · 백엔드 공동</div>
+          <div class="value">Infra · BE</div>
         </div>
         <div class="item">
           <div class="label">한 줄 요약</div>
@@ -123,9 +123,9 @@
       </div>
       <div class="detail-block">
         <h2>아키텍처</h2>
-        <p>관리 서버(EC2 · 컨트롤 플레인 · 러너 · 모니터링)까지 구축했고, 워커 노드(SSAFY Lightsail)와
-          Argo CD 배포는 서버를 받는 대로 붙입니다. 아래는 목표 구성입니다.</p>
-        <div class="fig-block"><img src="img/arch-newlearn.png" alt="NEW:LEARN 아키텍처" loading="lazy" /></div>
+        <p>관리 서버(EC2 · 컨트롤 플레인 · 러너 · 모니터링)와 워커 노드(SSAFY Lightsail)를 WireGuard로 연결해
+          kubeadm 클러스터 하나로 운영했고, 배포는 GitLab CI와 Argo CD로 자동화했습니다.</p>
+        <div class="fig-block"><img src="img/arch-newlearn-cicd.png" alt="NEW:LEARN 아키텍처" loading="lazy" /></div>
       </div>
       <div class="detail-block">
         <h2>CI를 만들기 전에 병목부터 재기</h2>
