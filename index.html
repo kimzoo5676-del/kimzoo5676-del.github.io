@@ -33,6 +33,9 @@ a{color:inherit;text-decoration:none}
 .hero{display:flex;flex-direction:column;min-height:calc(100vh - 52px - 32px);margin:16px;box-shadow:0 2px 14px rgba(20,24,33,.08)}
 .hero .in{flex:1;width:100%;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-content:center;padding:48px 20px}
 .hero .cmd{font-size:17px}
+.hero .more{align-self:center;margin:0 0 22px;font:500 13px var(--mono);color:var(--sub);padding:6px 12px;border-radius:8px}
+.hero .more:hover{color:var(--accent);background:#eef3fe}
+h2{scroll-margin-top:70px}
 .nm{font-size:76px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px;line-height:1.1}
 .nm small{font:600 30px var(--mono);color:var(--sub);margin-left:16px;letter-spacing:0}
 .rl{display:inline-block;font-size:30px;font-weight:700;background:linear-gradient(transparent 60%,var(--hl) 60%);padding:0 6px;margin-left:-6px}
@@ -47,8 +50,12 @@ a{color:inherit;text-decoration:none}
 /* 섹션 */
 h2{font:700 13px var(--mono);letter-spacing:.14em;color:var(--accent);margin:56px 0 14px}
 .pf{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.pc{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,border-color .15s}
-.pc:hover{transform:translateY(-2px);border-color:#b9c6e4}
+.pc{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s}
+.pc:hover{border-color:#b9c6e4}
+.pc>a{display:block}.pc>a img{transition:opacity .15s}.pc>a:hover img{opacity:.92}
+.pc .tx{flex-wrap:wrap}
+.pc .acts{display:flex;gap:8px;margin-left:auto}
+.pc .acts .btn{padding:8px 12px;font-size:13.5px}
 .pc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #e9ebef}
 .pc .tx{display:flex;align-items:center;gap:12px;padding:16px 20px}
 .pc .k{font:700 12.5px var(--mono);padding:6px 9px;border-radius:6px;background:#1e1f22;color:#fff}
@@ -63,6 +70,7 @@ h2{font:700 13px var(--mono);letter-spacing:.14em;color:var(--accent);margin:56p
 .pr img.pad{padding:8px;object-fit:contain}
 .pr h3{margin:0;font-size:17px}.pr p{margin:4px 0 0;color:#3d3f45;font-size:14.5px;line-height:1.5}
 .pr .m{font:500 12.5px var(--mono);color:var(--sub);margin-top:6px}
+.pr .m .role{color:var(--ink);font-weight:700}
 .pr .lk{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .pr .lk a{display:inline-flex;align-items:center;gap:8px;font:700 14px Pretendard,sans-serif;padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;white-space:nowrap}
 .pr .lk svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -100,31 +108,26 @@ footer{margin:64px 0 40px;color:var(--sub);font:500 12.5px var(--mono);text-alig
           <tr><td>velog</td><td><a href="https://velog.io/@zooouu/posts">velog.io/@zooouu</a></td></tr>
         </table>
         <div class="cmd" style="margin-top:22px"><b>$</b> ls stack/</div>
-        <table class="ct st"><tr><td>language</td><td><div class="chips"><span><img src="assets/site/stack/java.svg" alt="">Java</span><span><img src="assets/site/stack/python.svg" alt="">Python</span><span><img src="assets/site/stack/typescript.svg" alt="">TypeScript</span></div></td></tr><tr><td>backend</td><td><div class="chips"><span><img src="assets/site/stack/spring.svg" alt="">Spring Boot</span><span><img src="assets/site/stack/fastapi.svg" alt="">FastAPI</span><span><img src="assets/site/stack/django.svg" alt="">Django</span></div></td></tr><tr><td>data</td><td><div class="chips"><span><img src="assets/site/stack/postgresql.svg" alt="">PostgreSQL</span><span><img src="assets/site/stack/redis.svg" alt="">Redis</span><span><img src="assets/site/stack/flyway.svg" alt="">Flyway</span></div></td></tr><tr><td>infra</td><td><div class="chips"><span><img src="assets/site/stack/docker.svg" alt="">Docker</span><span><img src="assets/site/stack/kubernetes.svg" alt="">Kubernetes</span><span><img src="assets/site/stack/aws.svg" alt="">AWS</span><span><img src="assets/site/stack/terraform.svg" alt="">Terraform</span><span><img src="assets/site/stack/argocd.svg" alt="">Argo CD</span><span><img src="assets/site/stack/prometheus.svg" alt="">Prometheus</span><span><img src="assets/site/stack/githubactions.svg" alt="">GitHub Actions</span></div></td></tr></table>
+        <table class="ct st"><tr><td>infra</td><td><div class="chips"><span><img src="assets/site/stack/docker.svg" alt="">Docker</span><span><img src="assets/site/stack/kubernetes.svg" alt="">Kubernetes</span><span><img src="assets/site/stack/aws.svg" alt="">AWS</span><span><img src="assets/site/stack/terraform.svg" alt="">Terraform</span><span><img src="assets/site/stack/argocd.svg" alt="">Argo CD</span><span><img src="assets/site/stack/prometheus.svg" alt="">Prometheus</span><span><img src="assets/site/stack/githubactions.svg" alt="">GitHub Actions</span></div></td></tr><tr><td>backend</td><td><div class="chips"><span><img src="assets/site/stack/spring.svg" alt="">Spring Boot</span><span><img src="assets/site/stack/fastapi.svg" alt="">FastAPI</span><span><img src="assets/site/stack/django.svg" alt="">Django</span></div></td></tr><tr><td>data</td><td><div class="chips"><span><img src="assets/site/stack/postgresql.svg" alt="">PostgreSQL</span><span><img src="assets/site/stack/redis.svg" alt="">Redis</span><span><img src="assets/site/stack/flyway.svg" alt="">Flyway</span></div></td></tr><tr><td>language</td><td><div class="chips"><span><img src="assets/site/stack/java.svg" alt="">Java</span><span><img src="assets/site/stack/python.svg" alt="">Python</span><span><img src="assets/site/stack/typescript.svg" alt="">TypeScript</span></div></td></tr></table>
       </div>
     </div>
+    <a class="more" href="#portfolio">portfolio · projects ↓</a>
   </section>
 
 <main class="wrap">
-  <h2>PORTFOLIO</h2>
+  <h2 id="portfolio">PORTFOLIO</h2>
   <div class="pf">
-    <div>
-      <a class="pc" href="infra.html"><img src="assets/site/thumb-infra.png" alt="Cloud Engineer 포트폴리오 첫 쪽"><div class="tx"><span class="k">INFRA</span><b>Cloud Engineer</b></div></a>
-      <div class="pdf"><a class="btn" href="pdf/kimjoowoo-infra-portfolio.pdf" download><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>Cloud Engineer PDF</a></div>
-    </div>
-    <div>
-      <a class="pc" href="backend.html"><img src="assets/site/thumb-backend.png" alt="Software Engineer 포트폴리오 첫 쪽"><div class="tx"><span class="k">BACKEND</span><b>Software Engineer</b></div></a>
-      <div class="pdf"><a class="btn" href="pdf/kimjoowoo-sw-portfolio.pdf" download><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>Software Engineer PDF</a></div>
-    </div>
+    <div class="pc"><a href="infra.html"><img src="assets/site/thumb-infra.png" alt="Cloud Engineer 포트폴리오 첫 쪽"></a><div class="tx"><span class="k">INFRA</span><b>Cloud Engineer</b><span class="acts"><a class="btn" href="infra.html">웹으로 보기 →</a><a class="btn" href="pdf/kimjoowoo-infra-portfolio.pdf" download><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>PDF</a></span></div></div>
+    <div class="pc"><a href="backend.html"><img src="assets/site/thumb-backend.png" alt="Software Engineer 포트폴리오 첫 쪽"></a><div class="tx"><span class="k">BACKEND</span><b>Software Engineer</b><span class="acts"><a class="btn" href="backend.html">웹으로 보기 →</a><a class="btn" href="pdf/kimjoowoo-sw-portfolio.pdf" download><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>PDF</a></span></div></div>
   </div>
 
   <h2>PROJECTS</h2>
   <div class="pj">
-    <div class="pr"><img src="assets/site/newlearn.png" alt=""><div><h3>NEW:LEARN</h3><p>뉴스를 AI로 구조화해 사건과 이슈의 흐름으로 보여 주는 서비스</p><div class="m">2026.10 – 2026.11 · SSAFY 2학기 · 6인 · Infra · BE</div></div><div class="lk"><a href="https://newlearn-issue.vercel.app/home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>Demo</a><a href="https://github.com/a102-NEWLEARN/NEW-LEARN"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
-    <div class="pr"><img src="assets/site/modi.png" alt=""><div><h3>모디 (MODI)</h3><p>방을 만들어 팀이 목표 기간 동안 할 일 · 일정 · 자료를 공유하는 iOS 협업 앱</p><div class="m">2026.07 – 운영 중 · App Store 출시 · 6인 · Infra · BE · AI</div></div><div class="lk"><a href="https://apps.apple.com/kr/app/id6801031228"><img src="assets/site/icon-apple.svg" alt="">App Store</a><a href="https://maramodi.cloud/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Website</a><a href="https://github.com/intpsquad/modi"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
-    <div class="pr"><img class="pad" src="assets/site/zoolog.svg" alt=""><div><h3>Zoolog</h3><p>공부한 글을 주제별 그래프와 달력으로 정리하는 개인 기술 블로그</p><div class="m">2026.10 – 운영 중 · 개인 프로젝트 · 1인 · Infra · Full-Stack</div></div><div class="lk"><a href="https://zoolog.site/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Website</a><a href="https://github.com/kimzoo5676-del/Zoolog"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
-    <div class="pr"><img src="assets/site/yeosin.svg" alt=""><div><h3>여보 (여신보좌관)</h3><p>스타트업 법인 서류 판독부터 심사의견서 초고까지 은행 여신 심사를 보조하는 AI 서비스</p><div class="m">2026.08 – 2026.09 · SSAFY 2학기 · 5인 · Infra · BE</div></div><div class="lk"><a href="https://github.com/kimzoo5676-del/loanreview/blob/main/docs/presentation/yeobo-presentation.pdf"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8M7 9h6M7 12h9"/></svg>Slides</a><a href="https://github.com/kimzoo5676-del/loanreview"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
-    <div class="pr"><img src="assets/site/ourwish.png" alt=""><div><h3>OURWISH</h3><p>생성형 AI와 금융 데이터로 사용자에게 맞는 예·적금 상품을 추천하는 서비스</p><div class="m">2026.05 – 2026.06 · SSAFY 1학기 · 2인 · 최우수상 · Infra · BE · AI</div></div><div class="lk"><a href="https://our-wish.site/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Website</a><a href="https://github.com/Our-Wish/ourwish"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
+    <div class="pr"><img src="assets/site/newlearn.png" alt=""><div><h3>NEW:LEARN</h3><p>뉴스를 AI로 구조화해 사건과 이슈의 흐름으로 보여 주는 서비스</p><div class="m">2026.10 – 2026.11 · SSAFY 2학기 · 6인 · <b class="role">Infra · BE</b></div></div><div class="lk"><a href="https://newlearn-issue.vercel.app/home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>Demo</a><a href="https://github.com/a102-NEWLEARN/NEW-LEARN"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
+    <div class="pr"><img src="assets/site/modi.png" alt=""><div><h3>모디 (MODI)</h3><p>방을 만들어 팀이 목표 기간 동안 할 일 · 일정 · 자료를 공유하는 iOS 협업 앱</p><div class="m">2026.07 – 운영 중 · App Store 출시 · 6인 · <b class="role">Infra · BE · AI</b></div></div><div class="lk"><a href="https://apps.apple.com/kr/app/id6801031228"><img src="assets/site/icon-apple.svg" alt="">App Store</a><a href="https://maramodi.cloud/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Website</a><a href="https://github.com/intpsquad/modi"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
+    <div class="pr"><img class="pad" src="assets/site/zoolog.svg" alt=""><div><h3>Zoolog</h3><p>공부한 글을 주제별 그래프와 달력으로 정리하는 개인 기술 블로그</p><div class="m">2026.10 – 운영 중 · 개인 프로젝트 · 1인 · <b class="role">Infra · Full-Stack</b></div></div><div class="lk"><a href="https://zoolog.site/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Website</a><a href="https://github.com/kimzoo5676-del/Zoolog"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
+    <div class="pr"><img src="assets/site/yeosin.svg" alt=""><div><h3>여보 (여신보좌관)</h3><p>스타트업 법인 서류 판독부터 심사의견서 초고까지 은행 여신 심사를 보조하는 AI 서비스</p><div class="m">2026.08 – 2026.09 · SSAFY 2학기 · 5인 · <b class="role">Infra · BE</b></div></div><div class="lk"><a href="https://github.com/kimzoo5676-del/loanreview/blob/main/docs/presentation/yeobo-presentation.pdf"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8M7 9h6M7 12h9"/></svg>Slides</a><a href="https://github.com/kimzoo5676-del/loanreview"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
+    <div class="pr"><img src="assets/site/ourwish.png" alt=""><div><h3>OURWISH</h3><p>생성형 AI와 금융 데이터로 사용자에게 맞는 예·적금 상품을 추천하는 서비스</p><div class="m">2026.05 – 2026.06 · SSAFY 1학기 · 2인 · 최우수상 · <b class="role">Infra · BE · AI</b></div></div><div class="lk"><a href="https://our-wish.site/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Website</a><a href="https://github.com/Our-Wish/ourwish"><img src="assets/site/icon-github.svg" alt="">GitHub</a></div></div>
   </div>
 
   <footer>© 2026 Joowoo Kim · <a href="https://github.com/kimzoo5676-del/kimzoo5676-del.github.io">source</a></footer>
