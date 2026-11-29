@@ -67,9 +67,9 @@ def bar(active, pdf, pdf_label):
 
 
 def copy_refs(text, src_root, prefix_map):
-    """text 안의 src="..." 중 prefix_map 앞부분으로 시작하는 파일을 사이트로 복사하고 경로를 바꾼다"""
+    """text 안의 src="..." · href="..."(SVG <image>) 중 prefix_map 앞부분으로 시작하는 파일을 사이트로 복사하고 경로를 바꾼다"""
     def rep(m):
-        p = html.unescape(m.group(1))
+        attr, p = m.group(1), html.unescape(m.group(2))
         for old, new in prefix_map:
             if p.startswith(old):
                 rel = p[len(old):]
@@ -80,9 +80,9 @@ def copy_refs(text, src_root, prefix_map):
                     shutil.copy2(src, dst)
                 else:
                     print('  없는 파일:', src)
-                return 'src="%s%s"' % (new, rel)
+                return '%s="%s%s"' % (attr, new, rel)
         return m.group(0)
-    return re.sub(r'src="([^"]+)"', rep, text)
+    return re.sub(r'\b(src|href)="([^"]+)"', rep, text)
 
 
 def convert(src_html, src_root, prefix_map, active, title, pdf, pdf_label, out):
